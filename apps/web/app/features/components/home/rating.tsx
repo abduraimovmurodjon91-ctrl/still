@@ -3,6 +3,7 @@ import Image from "next/image";
 import Guest from "../../../../public/guest.png"
 import { BookOpen, Clock4, MoveUpRight, Zap } from "lucide-react";
 import RatingCard from "./ratingCard";
+import Link from "next/link"
 
 export default function Rating() {
     return (
@@ -16,7 +17,7 @@ export default function Rating() {
                     <Image width={50} height={50} src={Guest} alt="guest" />
                     <div className="flex flex-col gap-2 items-start">
                         <h3 className="text-white font-bold text-[18px]">Welcome, guest</h3>
-                        <p className="text-gold text-[14px] font-medium flex items-center gap-1">Login track your rating <MoveUpRight size={16}/></p>
+                        <Link href="/login" className="text-gold text-[14px] font-medium flex items-center gap-1">Login track your rating <MoveUpRight size={16}/></Link>
                     </div>
                 </div>
                 <div className="flex gap-3 items-center">

@@ -1,8 +1,12 @@
+"use client"
 import MainTitle from "@/app/components/title/mainTitle";
-import PlayCard from "@/app/features/components/home/playCard";
+import { TimeControl, TimeControls } from "@/app/data/play-card";
+import {PlayCard} from "@/app/features/components/home/playCard";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function Play() {
+    const [selected,setSelected] = useState<TimeControl | null>(null)
     return (
         <div className="flex items-center justify-center mt-5 flex-col gap-3">
             <div className="flex flex-col gap-3 items-start w-200">
@@ -11,14 +15,9 @@ export default function Play() {
             </div>
             <div className="bg-card w-200 px-5 py-5 rounded-lg">
                 <div className="mt-5 grid grid-cols-4 gap-2 items-center ">
-                    <PlayCard time="1 + 0" category="Bullet" />
-                    <PlayCard time="2 + 1" category="Bullet" />
-                    <PlayCard time="3 + 0" category="Blitz" />
-                    <PlayCard time="3 + 2" category="Blitz" />
-                    <PlayCard time="5 + 0" category="Blitz" />
-                    <PlayCard time="5 + 3" category="Blitz" />
-                    <PlayCard time="10 + 0" category="Rapid" />
-                    <PlayCard time="15 + 10" category="Rapid" />
+                    {TimeControls.map((control) => (
+                        <PlayCard key={control.id} control={control} isSelected={selected?.id === control.id} onSelect={setSelected}/>
+                    ))}
                 </div>
                 <div className="flex flex-col gap-3 mt-3">
                     <Link href="/play-friend" className="bg-card w-full flex items-center justify-center px-2 py-3 text-white border font-medium border-muted/50 rounded-lg hover:border-muted">Play a friend on the device</Link>

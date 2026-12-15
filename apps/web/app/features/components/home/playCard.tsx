@@ -1,10 +1,31 @@
-export default function PlayCard({ time, category }: { time: string, category: string }) {
-    return (
-        <div className="group">
-            <div className="bg-card border border-muted/30 group-hover:border-gold duration-300  px-3 py-5 flex items-center justify-center rounded-lg flex-col gap-3">
-                <h1 className="text-white group-hover:text-gold font-normal text-2xl">{time}</h1>
-                <p className="text-muted font-medium text-[16px]">{category}</p>
-            </div>
-        </div>
-    )
+import { FormatTimeControl, TimeControl } from "@/app/data/play-card";
+import { cn } from "@/app/lib/utils";
+
+type PlayCardProps = {
+  control: TimeControl;
+  isSelected?: boolean;
+  onSelect: (control: TimeControl) => void;
+};
+
+export function PlayCard({
+  control,
+  isSelected = false,
+  onSelect,
+}: PlayCardProps) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(control)}
+      aria-pressed={isSelected}
+      className={cn(
+        "group flex flex-col items-center justify-center gap-3 rounded-lg border bg-card px-3 py-5 transition-colors duration-300",
+        isSelected ? "border-gold" : "border-muted/50 hover:border-gold",
+      )}
+    >
+      <span className="text-2xl text-white group-hover:text-gold">
+        {FormatTimeControl(control)}
+      </span>
+      <span className="font-medium text-muted">{control.category}</span>
+    </button>
+  );
 }

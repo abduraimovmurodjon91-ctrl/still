@@ -1,7 +1,11 @@
+"use client"
 import { Globe } from "lucide-react";
-import PlayCard from "./playCard";
+import {PlayCard} from "./playCard";
+import { TimeControl, TimeControls } from "@/app/data/play-card";
+import { useState } from "react";
 
 export default function Play() {
+    const [selected,setSelected] = useState<TimeControl | null>(null)
     return (
         <div className="px-7 py-10 bg-card w-200 rounded-lg border border-muted/30">
             <div className="flex justify-between items-center">
@@ -12,14 +16,9 @@ export default function Play() {
                 <span className="text-gold"><Globe /></span>
             </div>
             <div className="mt-5 grid grid-cols-4 gap-2 items-center">
-                <PlayCard time="1 + 0" category="Bullet" />
-                <PlayCard time="2 + 1" category="Bullet" />
-                <PlayCard time="3 + 0" category="Blitz" />
-                <PlayCard time="3 + 2" category="Blitz" />
-                <PlayCard time="5 + 0" category="Blitz" />
-                <PlayCard time="5 + 3" category="Blitz" />
-                <PlayCard time="10 + 0" category="Rapid" />
-                <PlayCard time="15 + 10" category="Rapid" />
+                {TimeControls.map((control) => (
+                    <PlayCard key={control.id} control={control} isSelected={selected?.id === control.id} onSelect={setSelected}/>
+                ))}
             </div>
             <div className="mt-5 flex justify-between">
                 <p className="text-muted font-medium text-[14px]">Online matchmaking · interface previev</p>
