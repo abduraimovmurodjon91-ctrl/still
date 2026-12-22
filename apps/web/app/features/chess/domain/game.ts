@@ -66,5 +66,18 @@ export function undoMove(state: GameState): GameState {
 
 export function legalTargets(state: GameState, from: Square): Square[] {
   const chess = replay(state.initialFen, state.moves);
-  return chess.moves({ square: from, verbose: true }).map((m) => m.to);
+  const targets = chess.moves({ square: from, verbose: true }).map((m) => m.to);
+  return [...new Set(targets)]
 }
+
+export function isPromotionMove(state:GameState, from:Square, to:Square):boolean {
+  const chess  = replay(state.initialFen, state.moves)
+  return chess.moves({square: from, verbose:true}).some((m) => m.to === to && m.promotion !== undefined)
+}
+
+export function placeColorAt(state:GameState, square:Square):Color | null {
+  const chess = replay(state.initialFen, state.moves)
+  return chess.get(square)?.color ?? null
+}
+
+
