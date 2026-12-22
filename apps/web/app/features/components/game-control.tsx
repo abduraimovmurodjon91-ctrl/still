@@ -10,7 +10,7 @@ export function GameControls() {
   const reset = useGameStore((s) => s.reset);
 
   return (
-    <aside className="w-64 space-y-4 rounded-xl border border-muted/30 bg-card p-4">
+    <aside className="w-100 space-y-4 rounded-xl border border-muted/30 bg-card p-4">
       <div className="flex gap-2">
         <button type="button" onClick={undo} className="flex-1 rounded-lg border border-muted/30 py-2 hover:border-gold">Undo</button>
         <button type="button" onClick={reset} className="flex-1 rounded-lg border border-muted/30 py-2 hover:border-gold">Reset</button>
