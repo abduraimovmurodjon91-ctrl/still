@@ -20,7 +20,7 @@ export const notFound: RequestHandler = (req, _res, next) => {
   next(new HttpError(404, `Route not found: ${req.method} ${req.originalUrl}`));
 };
 
-export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
+export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   if (res.headersSent) {
     return next(err);
   }
@@ -41,7 +41,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
     return res.status(err.status).json({ error: { message: err.message } });
   }
 
-  console.error(err);
+  req.log.error({err}, "unhandled error")
   res.status(500).json({
     error: {
       message: env.NODE_ENV === "production" ? "Internal server error" : String(err),
