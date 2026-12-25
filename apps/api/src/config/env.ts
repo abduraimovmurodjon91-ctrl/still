@@ -6,6 +6,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   CLIENT_ORIGIN: z.string().url(),
   DATABASE_URL:z.string().url(),
+  DIRECT_URL:z.string().url(),
   LOG_LEVEL:z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info")
 });
 

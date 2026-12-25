@@ -1,5 +1,5 @@
 import { rateLimit } from "express-rate-limit";
-import { HttpError } from "../utils/httpError.js";
+import { RateLimitError } from "../utils/httpError.js";
 import { Request } from "express";
 
 type LimiterOptions = {
@@ -15,7 +15,7 @@ function createLimiter({message, ...options}:LimiterOptions) {
         ...options,
         standardHeaders: "draft-7",
         legacyHeaders: false,
-        handler: (_req, _res, next) => next(new HttpError(429, message))
+        handler: (_req, _res, next) => next(new RateLimitError(message))
     })
 }
 

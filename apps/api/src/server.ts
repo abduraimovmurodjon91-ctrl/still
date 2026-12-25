@@ -3,11 +3,13 @@ import { app } from "./app.js";
 import { env } from "./config/env.js";
 import { connectDb, disconnectDb } from "./lib/db.js";
 import { logger } from "./lib/logger.js";
+import { initSocket } from "./lib/socket.js";
 
 async function main() {
   await connectDb();
   logger.info("database connected");
   const httpServer = createServer(app);
+  initSocket)httpServer
 
   httpServer.listen(env.PORT, () => {
     logger.info({ port: env.PORT, env: env.NODE_ENV }, "api listening");
@@ -28,7 +30,7 @@ async function main() {
 
     try {
       await new Promise<void>((resolve, reject) => {
-        httpServer.close((error) => (error ? reject(error) : resolve()));
+        initSocket.close((error) => (error ? reject(error) : resolve()));
       });
       await disconnectDb();
       logger.info("shutdown complete");

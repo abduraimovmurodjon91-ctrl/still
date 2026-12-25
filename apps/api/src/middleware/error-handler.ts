@@ -1,9 +1,15 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import { ZodError } from "zod";
 import { env } from "../config/env.js";
-import { HttpError } from "../utils/httpError.js";
+import {
+  AppError,
+  NotFoundError,
+  ValidationError,
+} from "../utils/httpError.js";
 
-function isClientError(err: unknown): err is { status: number; message: string } {
+function isClientError(
+  err: unknown,
+): err is { status: number; message: string } {
   return (
     typeof err === "object" &&
     err !== null &&
@@ -16,8 +22,17 @@ function isClientError(err: unknown): err is { status: number; message: string }
   );
 }
 
+function toAppError(err: unknown): AppError | null {
+  if (err instanceof AppError) return err;
+  if (err instanceof ZodError)
+    return new ValidationError("Validation failed", err.issues);
+  if (isClientError(err))
+    return new AppError(err.status, "BAD_REQUEST", err.message);
+  return null;
+}
+
 export const notFound: RequestHandler = (req, _res, next) => {
-  next(new HttpError(404, `Route not found: ${req.method} ${req.originalUrl}`));
+  next(new NotFoundError(`Route not found: ${req.method} ${req.originalUrl}`));
 };
 
 export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
@@ -25,26 +40,19 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
     return next(err);
   }
 
-  if (err instanceof ZodError) {
-    return res.status(400).json({
-      error: { message: "Validation failed", details: err.issues },
+  const appError = toAppError(err)
+
+  if (appError) {
+    return res.status(appError.statusCode).json({
+      error: { ...appError.toResponse().error, requestId: req.id },
     });
   }
-
-  if (err instanceof HttpError) {
-    return res.status(err.status).json({
-      error: { message: err.message, details: err.details },
-    });
-  }
-
-  if (isClientError(err)) {
-    return res.status(err.status).json({ error: { message: err.message } });
-  }
-
-  req.log.error({err}, "unhandled error")
+  req.log.error({ err }, "unhandled error");
   res.status(500).json({
     error: {
-      message: env.NODE_ENV === "production" ? "Internal server error" : String(err),
+      message:
+        env.NODE_ENV === "production" ? "Internal server error" : String(err),
+        requestId:req.id
     },
   });
 };

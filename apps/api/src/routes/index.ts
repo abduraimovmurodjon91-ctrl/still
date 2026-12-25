@@ -4,3 +4,4 @@ import { healthRouter } from "./health.route.js";
 export const apiRouter = Router();
 
 apiRouter.use(healthRouter);
+// apiRouter.use("/auth", authRouter)
